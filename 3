@@ -1,0 +1,292 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Menu, X, ArrowRight, CheckCircle2, Mail, Instagram, Send, Clock, Calendar, FolderOpen, MapPin } from "lucide-react";
+
+// ------------------------------------------------------------
+// Deadline Studio — Monochrome Landing (React + TailwindCSS)
+// Palette: black / gray (film, ink, grain)
+// Ready for Vercel deploy. All copy in English.
+// ------------------------------------------------------------
+
+// Noise overlay (SVG) for subtle film grain
+const Noise = () => (
+  <svg className="pointer-events-none fixed inset-0 z-0 opacity-[0.07] mix-blend-overlay" aria-hidden>
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+);
+
+const nav = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Projects", href: "#projects" },
+  { name: "Process", href: "#process" },
+  { name: "Contact", href: "#contact" },
+];
+
+const services = [
+  {
+    title: "Project Management",
+    bullets: [
+      "End-to-end ownership",
+      "Vendors scouting & coordination",
+      "Budget & timeline control",
+    ],
+  },
+  {
+    title: "Retail & Spaces",
+    bullets: [
+      "Location scouting",
+      "Store and pop-up launches",
+      "Operational setup",
+    ],
+  },
+  {
+    title: "Production",
+    bullets: [
+      "Photo & video shoots",
+      "Documentary curation",
+      "Campaign production",
+    ],
+  },
+  {
+    title: "Collaborations",
+    bullets: [
+      "Brand & artist partnerships",
+      "Capsule collections",
+      "PR & creative integrations",
+    ],
+  },
+  {
+    title: "Printing & Promo",
+    bullets: [
+      "Merch & print logistics",
+      "Advertising assets",
+      "POSM & special projects",
+    ],
+  },
+  {
+    title: "Events & Concerts",
+    bullets: [
+      "Event production",
+      "Stage & tech liaison",
+      "On-site management",
+    ],
+  },
+];
+
+const projects = [
+  { title: "Retail Launch — Capsule Brand", tag: "Retail / PM", desc: "Location scouting, team build, timeline & budget, opening night.", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop" },
+  { title: "Pop-up Documentary", tag: "Production", desc: "Curated doc short. Pre-pro, shoot, edit, delivery.", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop" },
+  { title: "Brand x Artist Collaboration", tag: "Collab", desc: "Capsule drop. Vendor management, lookbook, launch event.", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop" },
+];
+
+const Section = ({ id, children, className = "" }) => (
+  <section id={id} className={`relative z-10 w-full max-w-6xl mx-auto px-6 md:px-10 ${className}`}>{children}</section>
+);
+
+export default function DeadlineStudio() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen w-full bg-black text-gray-200 antialiased selection:bg-gray-700 selection:text-gray-100">
+      <Noise />
+
+      {/* Nav */}
+      <header className="sticky top-0 z-20 border-b border-gray-800/70 bg-black/70 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 md:px-10 py-4">
+          <a href="#home" className="flex items-center gap-2 text-gray-100 font-semibold tracking-wider">
+            <span className="inline-block h-3 w-3 rounded-full bg-gray-400" />
+            DEADLINE STUDIO
+          </a>
+          <nav className="hidden md:flex items-center gap-8 text-sm">
+            {nav.map((n) => (
+              <a key={n.href} href={n.href} className="text-gray-400 hover:text-gray-100 transition-colors">{n.name}</a>
+            ))}
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-gray-700 px-4 py-2 text-gray-100 hover:bg-gray-900">
+              Start a Project <ArrowRight size={16} />
+            </a>
+          </nav>
+          <button className="md:hidden text-gray-300" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+        {open && (
+          <div className="md:hidden border-t border-gray-800/70 bg-black">
+            <div className="mx-auto max-w-6xl px-6 md:px-10 py-4 grid gap-3">
+              {nav.map((n) => (
+                <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="text-gray-300 py-1">{n.name}</a>
+              ))}
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Hero */}
+      <Section id="home" className="pt-16 md:pt-24 pb-16">
+        <div className="relative overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-b from-gray-950 to-black">
+          <div className="absolute inset-0 bg-[radial-gradient(50%_120%_at_50%_0%,rgba(255,255,255,0.08)_0%,rgba(0,0,0,0)_60%)]" />
+          <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{backgroundImage:"repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 2px)"}} />
+
+          <div className="relative z-10 px-8 md:px-16 py-16 md:py-24">
+            <motion.h1 initial={{opacity:0, y:10}} animate={{opacity:1, y:0}} transition={{duration:0.6}} className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-100">
+              Creative Project Management & Production
+            </motion.h1>
+            <motion.p initial={{opacity:0, y:8}} animate={{opacity:1, y:0}} transition={{delay:0.1, duration:0.6}} className="mt-4 max-w-2xl text-base md:text-lg text-gray-400">
+              We launch stores and pop-ups, curate collaborations, produce films and shoots, and deliver end-to-end projects. On time.
+            </motion.p>
+            <motion.div initial={{opacity:0, y:8}} animate={{opacity:1, y:0}} transition={{delay:0.2, duration:0.6}} className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-gray-900 px-5 py-2.5 text-gray-100 hover:bg-gray-800">
+                Request a Brief <ArrowRight size={16} />
+              </a>
+              <a href="#projects" className="inline-flex items-center gap-2 rounded-full border border-gray-800 px-5 py-2.5 text-gray-300 hover:bg-gray-900">
+                View Work
+              </a>
+            </motion.div>
+
+            <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs text-gray-500">
+              <div className="flex items-center gap-2"><Clock size={16}/> quick turnarounds</div>
+              <div className="flex items-center gap-2"><Calendar size={16}/> deadline-driven</div>
+              <div className="flex items-center gap-2"><FolderOpen size={16}/> cross-industry</div>
+              <div className="flex items-center gap-2"><CheckCircle2 size={16}/> result-focused</div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* About */}
+      <Section id="about" className="py-20">
+        <div className="grid md:grid-cols-2 gap-10">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-100">About</h2>
+            <p className="mt-4 text-gray-400 leading-relaxed">
+              Deadline Studio is an independent project management & creative production bureau. We connect concept, people, and logistics — keeping budgets tight and timelines tighter. If there is a deadline, there is a way.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            {[
+              ["Sectors", "Retail, Fashion, Music, Film"],
+              ["Geo", "EU & Worldwide"],
+              ["Team", "Scalable by project"],
+              ["Approach", "Hands-on, transparent, fast"],
+            ].map(([k,v]) => (
+              <div key={k} className="rounded-xl border border-gray-800 bg-black/40 p-4">
+                <div className="text-gray-500">{k}</div>
+                <div className="mt-1 text-gray-200">{v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Services */}
+      <Section id="services" className="py-20">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-100">Services</h2>
+        <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {services.map((s) => (
+            <div key={s.title} className="group rounded-2xl border border-gray-800 bg-black/40 p-6 hover:bg-black/60 transition-colors">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold text-gray-100 tracking-wide">{s.title}</h3>
+                <div className="h-2 w-2 rounded-full bg-gray-500 group-hover:bg-gray-300"/>
+              </div>
+              <ul className="mt-4 space-y-2 text-sm text-gray-400">
+                {s.bullets.map((b,i) => (
+                  <li key={i} className="flex gap-2"><span className="mt-1 h-1.5 w-1.5 rounded-full bg-gray-600"/> {b}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Projects */}
+      <Section id="projects" className="py-20">
+        <div className="flex items-end justify-between">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-100">Selected Projects</h2>
+          <a href="#contact" className="text-sm text-gray-400 hover:text-gray-200">Need something similar?</a>
+        </div>
+        <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((p) => (
+            <article key={p.title} className="overflow-hidden rounded-2xl border border-gray-800 bg-black/40">
+              <div className="aspect-[16/10] bg-gray-900 relative">
+                <img src={p.img} alt={p.title} className="absolute inset-0 h-full w-full object-cover grayscale contrast-125"/>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"/>
+              </div>
+              <div className="p-5">
+                <div className="text-xs text-gray-500">{p.tag}</div>
+                <h3 className="mt-1 text-gray-100 font-semibold">{p.title}</h3>
+                <p className="mt-2 text-sm text-gray-400">{p.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Process */}
+      <Section id="process" className="py-20">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-100">How We Work</h2>
+        <div className="mt-8 grid md:grid-cols-4 gap-4">
+          {["Brief & goals","Scouting & planning","Production & management","Launch & report"].map((step, i) => (
+            <div key={step} className="rounded-2xl border border-gray-800 bg-black/40 p-5">
+              <div className="text-sm text-gray-500">0{i+1}</div>
+              <div className="mt-2 text-gray-200 font-medium">{step}</div>
+              <div className="mt-2 h-px bg-gray-800"/>
+              <p className="mt-3 text-sm text-gray-400">{[
+                "We align on scope, deadlines, and budget.",
+                "We assemble vendors and lock logistics.",
+                "We run the build/shoot/event with tight control.",
+                "We deliver, debrief, and hand over assets.",
+              ][i]}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Contact */}
+      <Section id="contact" className="py-20">
+        <div className="grid md:grid-cols-2 gap-10">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-100">Start a Project</h2>
+            <p className="mt-3 text-gray-400">Tell us about your timeline, budget range, and what success looks like. We’ll get back with a short plan and next steps.</p>
+            <div className="mt-6 space-y-3 text-sm">
+              <div className="flex items-center gap-2 text-gray-300"><Mail size={16}/> hello@deadlinestudio.com</div>
+              <div className="flex items-center gap-2 text-gray-300"><Instagram size={16}/> @deadlinestudio</div>
+              <div className="flex items-center gap-2 text-gray-300"><MapPin size={16}/> EU • Remote/On-site</div>
+            </div>
+          </div>
+          <form onSubmit={(e)=>e.preventDefault()} className="rounded-2xl border border-gray-800 bg-black/40 p-6">
+            <div className="grid grid-cols-1 gap-4">
+              <input className="w-full rounded-lg border border-gray-800 bg-black/60 px-4 py-3 text-gray-100 placeholder:text-gray-600 focus:outline-none focus:ring-1 focus:ring-gray-700" placeholder="Your name"/>
+              <input className="w-full rounded-lg border border-gray-800 bg-black/60 px-4 py-3 text-gray-100 placeholder:text-gray-600 focus:outline-none focus:ring-1 focus:ring-gray-700" placeholder="Email or Telegram"/>
+              <textarea rows={4} className="w-full rounded-lg border border-gray-800 bg-black/60 px-4 py-3 text-gray-100 placeholder:text-gray-600 focus:outline-none focus:ring-1 focus:ring-gray-700" placeholder="Briefly describe your project"/>
+              <button className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-gray-100 hover:bg-gray-800" type="submit">
+                Send request <Send size={16}/>
+              </button>
+              <p className="text-xs text-gray-500">By sending, you agree to be contacted about this request.</p>
+            </div>
+          </form>
+        </div>
+      </Section>
+
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-gray-800/70 py-10">
+        <Section id="footer" className="">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="text-gray-400 text-sm">© {new Date().getFullYear()} Deadline Studio. All rights reserved.</div>
+            <div className="flex items-center gap-6 text-sm text-gray-500">
+              <a href="#about" className="hover:text-gray-200">About</a>
+              <a href="#services" className="hover:text-gray-200">Services</a>
+              <a href="#projects" className="hover:text-gray-200">Projects</a>
+              <a href="#contact" className="hover:text-gray-200">Contact</a>
+            </div>
+          </div>
+        </Section>
+      </footer>
+    </div>
+  );
+}
+
